@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9ecf,#ffd6e8);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* SOBRE */
+.envelope{
+    position:relative;
+    width:270px;
+    height:190px;
+    background:#ff4d6d;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.flap{
+    position:absolute;
+    top:-95px;
+    left:0;
+    width:0;
+    height:0;
+    border-left:135px solid transparent;
+    border-right:135px solid transparent;
+    border-bottom:95px solid #ff4d6d;
+    transition:transform .8s;
+    transform-origin:bottom;
+}
+
+.heart{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:42px;
+    color:white;
+}
+
+/* CONTENIDO */
+.contenido{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-sizing:border-box;
+    text-align:center;
+    opacity:0;
+    transition:opacity 1s;
+}
+
+.nombre{
+    font-size:20px;
+    font-weight:bold;
+    color:#ff4d6d;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+.contenido img{
+    width:120px;
+    border-radius:14px;
+    margin:8px 0;
+}
+
+.mensaje{
+    font-size:14px;
+    color:#333;
+    min-height:40px;
+    margin-bottom:8px;
+}
+
+#countdown{
+    font-size:13px;
+    color:#d61f4a;
+    font-weight:bold;
+}
+
+/* CORAZONES */
+.bubble{
+    position:absolute;
+    font-size:20px;
+    animation:subir 4s linear infinite;
+}
+
+@keyframes subir{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-600px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA (puedes cambiar link) -->
+<audio id="musica" src="https://open.spotify.com/intl-es/track/27JXVe80vFun97upipztKX?si=7a536909c58f4b06"></audio>
+
+<div class="envelope" onclick="abrirSobre()">
+    <div class="flap" id="flap"></div>
+    <div class="heart">❤️</div>
+
+    <div class="contenido" id="contenido">
+
+        <!-- NOMBRE DE ELLA -->
+        <div class="nombre">Valeria ❤️</div>
+
+        <!-- TU FOTO -->
+        <img src="foto.jpg">
+
+        <!-- MENSAJE (SE ESCRIBE SOLO) -->
+        <div class="mensaje" id="texto"></div>
+
+        <!-- CONTADOR -->
+        <div id="countdown"></div>
+
+    </div>
+</div>
+
+<script>
+
+// TEXTO QUE QUIERES DECIR
+const mensaje = "Eres mia, porque ni tan tuya has sido, como has ya sido mia. Y no eres mia como pertenencia como un objeto, eres mia como un vinculo perpetuo.";
+
+// EFECTO ESCRITURA
+let i=0;
+function escribir(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,40);
+    }
+}
+
+// FECHA DE INICIO
+const startDate = new Date('2025-10-29T00:00:00');
+
+function updateCountdown(){
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('countdown').innerText =
+        days+" días "+hours+" hrs "+minutes+" min "+seconds+" seg juntos ❤️";
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// ABRIR SOBRE
+function abrirSobre(){
+    document.getElementById("flap").style.transform="rotateX(180deg)";
+    document.getElementById("contenido").style.opacity="1";
+    document.getElementById("musica").play();
+    crearCorazones();
+    escribir();
+}
+
+// CORAZONES
+function crearCorazones(){
+    for(let i=0;i<35;i++){
+        let heart=document.createElement("div");
+        heart.className="bubble";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove();},4000);
+    }
+}
+</script>
+
+</body>
+</html>
